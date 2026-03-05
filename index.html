@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Pata da Gazela — José de Alencar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TELA DE LOGIN
+══════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-ring"></div>
+  <div class="login-ring"></div>
+  <div class="login-ring"></div>
+  <div class="login-grid"></div>
+
+  <div class="login-box">
+
+    <div class="login-diamond-frame">
+      <div class="login-diamond-inner"></div>
+      <div class="login-diamond-icon">G</div>
+    </div>
+
+    <p class="login-eyebrow">Acesso Restrito · Biblioteca</p>
+    <h1 class="login-title">A Pata da Gazela</h1>
+    <p class="login-subtitle">
+      Gere sua senha de acesso para explorar<br>
+      esta obra de José de Alencar.
+    </p>
+
+    <!-- BOTÃO GERAR SENHA -->
+    <button class="btn-generate" id="btn-generate">
+      <div class="btn-generate-shape">
+        <span>✦ Gerar Minha Senha</span>
+      </div>
+    </button>
+
+    <!-- EXIBIÇÃO DA SENHA GERADA -->
+    <div class="password-display" id="password-display">
+      <div class="password-label">Sua senha de acesso</div>
+      <div class="password-digits" id="password-digits"></div>
+      <div class="password-hint">Use esta senha para entrar. Anote-a!</div>
+    </div>
+
+    <!-- CAMPO DE ENTRADA -->
+    <div class="login-input-area" id="login-input-area">
+      <div class="code-inputs">
+        <input class="code-input" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input class="code-input" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input class="code-input" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input class="code-input" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input class="code-input" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input class="code-input" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+      </div>
+
+      <button class="btn-enter" id="btn-enter">
+        <div class="btn-enter-shape"><span>Entrar ›</span></div>
+      </button>
+
+      <p class="login-error-msg" id="login-error">Senha incorreta. Tente novamente.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-ornament"></div>
+
+  <svg class="gazelle-silhouette" viewBox="0 0 200 260" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 30 C95 10,80 5,70 15 C60 25,65 40,70 50 L60 80 C50 90,40 100,35 120 C30 140,35 160,45 175 L40 220 L50 220 L55 175 C60 185,70 200,75 220 L85 220 L80 175 C90 165,100 155,110 165 L105 220 L115 220 L120 175 C130 165,140 145,140 125 C140 105,135 90,125 80 L115 55 C120 45,125 30,115 20 C105 10,100 25,100 30Z M70 20 C75 15,85 20,80 35 L75 30 Z M115 25 C120 15,130 20,125 35 L120 30 Z"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Romance Brasileiro · 1870</p>
+    <h1 class="hero-title">
+      A Pata
+      <span>da Gazela</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-author">José de Alencar</p>
+    <p class="hero-year">Romance · Romantismo · Século XIX</p>
+
+    <!-- BOTÕES GEOMÉTRICOS DO HERO -->
+    <div class="hero-geo-btns">
+      <button class="geo-btn" data-nav="obra">
+        <div class="geo-hex">
+          <span class="geo-icon">📖</span>
+          <span class="geo-label">A Obra</span>
+        </div>
+      </button>
+      <button class="geo-btn" data-nav="autor">
+        <div class="geo-hex">
+          <span class="geo-icon">✍️</span>
+          <span class="geo-label">O Autor</span>
+        </div>
+      </button>
+      <button class="geo-btn" data-nav="personagens">
+        <div class="geo-hex">
+          <span class="geo-icon">🎭</span>
+          <span class="geo-label">Personagens</span>
+        </div>
+      </button>
+      <button class="geo-btn" data-nav="temas">
+        <div class="geo-hex">
+          <span class="geo-icon">🌹</span>
+          <span class="geo-label">Temas</span>
+        </div>
+      </button>
+      <button class="geo-btn" data-nav="citacoes">
+        <div class="geo-hex">
+          <span class="geo-icon">💬</span>
+          <span class="geo-label">Citações</span>
+        </div>
+      </button>
+      <button class="geo-btn" data-nav="glossario">
+        <div class="geo-hex">
+          <span class="geo-icon">📚</span>
+          <span class="geo-label">Glossário</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NAVEGAÇÃO
+══════════════════════════════════════════ -->
+<nav id="main-nav">
+  <button class="nav-btn active"  data-section="obra">A Obra</button>
+  <button class="nav-btn"         data-section="autor">O Autor</button>
+  <button class="nav-btn"         data-section="sinopse">Sinopse</button>
+  <button class="nav-btn"         data-section="personagens">Personagens</button>
+  <button class="nav-btn"         data-section="temas">Temas</button>
+  <button class="nav-btn"         data-section="contexto">Contexto</button>
+  <button class="nav-btn"         data-section="analise">Análise</button>
+  <button class="nav-btn"         data-section="citacoes">Citações</button>
+  <button class="nav-btn"         data-section="glossario">Glossário</button>
+  <button class="nav-btn"         data-section="curiosidades">Curiosidades</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: A OBRA
+══════════════════════════════════════════ -->
+<div class="section active" id="sec-obra">
+  <div class="section-header">
+    <span class="section-label">Informações Gerais</span>
+    <h2 class="section-title">A <em>Obra</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-pill"><div class="info-pill-label">Publicação</div><div class="info-pill-value">1870</div></div>
+    <div class="info-pill"><div class="info-pill-label">Gênero</div><div class="info-pill-value">Romance</div></div>
+    <div class="info-pill"><div class="info-pill-label">Escola</div><div class="info-pill-value">Romantismo</div></div>
+    <div class="info-pill"><div class="info-pill-label">País</div><div class="info-pill-value">Brasil</div></div>
+    <div class="info-pill"><div class="info-pill-label">Formato Original</div><div class="info-pill-value">Folhetim</div></div>
+    <div class="info-pill"><div class="info-pill-label">Jornal</div><div class="info-pill-value">O Globo</div></div>
+  </div>
+
+  <!-- BOTÕES GEOMÉTRICOS DE CONTEÚDO -->
+  <div class="geo-cards-grid">
+
+    <button class="geo-content-btn" data-panel="obra-titulo">
+      <div class="geo-content-shape shape-diamond">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">📌</span>
+          <span class="geo-face-text">O Título</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">O Título</span>
+    </button>
+
+    <button class="geo-content-btn" data-panel="obra-sinopse-rapida">
+      <div class="geo-content-shape shape-hex">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">📝</span>
+          <span class="geo-face-text">Visão Geral</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Visão Geral</span>
+    </button>
+
+    <button class="geo-content-btn" data-panel="obra-estilo">
+      <div class="geo-content-shape shape-oct">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">✒️</span>
+          <span class="geo-face-text">Estilo</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Estilo</span>
+    </button>
+
+    <button class="geo-content-btn" data-panel="obra-importancia">
+      <div class="geo-content-shape shape-star">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">⭐</span>
+          <span class="geo-face-text">Importância</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Importância</span>
+    </button>
+
+    <!-- Painéis colapsáveis -->
+    <div class="geo-content-panel" id="obra-titulo">
+      <p>O título remete à lenda árabe da gazela de pé ligeiro, símbolo universal de graça e feminilidade. No romance, o pé pequenino da protagonista funciona como enigma motor da narrativa. A "pata" — termo poético e metonímico — representa o ideal de beleza, perfeição e amor platônico característicos do Romantismo. Alencar transforma um simples detalhe corporal em símbolo filosófico sobre o que buscamos no amor.</p>
+    </div>
+
+    <div class="geo-content-panel" id="obra-sinopse-rapida">
+      <p><em>A Pata da Gazela</em> é um dos mais célebres romances de costumes de José de Alencar, publicado originalmente em folhetins no jornal <em>O Globo</em>, em 1870. A narrativa gira em torno de um pé minúsculo e delicado que serve de fio condutor para uma história de amor, busca e identidade em pleno Rio de Janeiro Imperial. A obra une leveza de enredo com profundidade filosófica em reflexões sobre o amor ideal versus o amor real.</p>
+    </div>
+
+    <div class="geo-content-panel" id="obra-estilo">
+      <p>Escrito no formato de folhetim — gênero popular no Brasil oitocentista — o livro revela o talento de Alencar em construir narrativas ágeis com suspense amoroso e descrições detalhadas da sociedade carioca. O autor emprega prosa refinada e lírica, rica em metáforas e imagens poéticas típicas do Romantismo. Períodos elaborados e vocabulário precioso convivem com diálogos vivos e ritmo de leitura fluente, cativando o leitor de jornal semana após semana.</p>
+    </div>
+
+    <div class="geo-content-panel" id="obra-importancia">
+      <p>A obra ocupa lugar singular na literatura brasileira: é um dos primeiros romances urbanos de costumes do país, retrando com fidelidade a vida social do Rio de Janeiro do Segundo Reinado. É também um exercício de intertextualidade com o conto de Cinderela e com a tradição da poesia árabe. Sua crítica velada à superficialidade burguesa e à objetificação do corpo feminino a tornam surpreendentemente atual, mais de 150 anos após sua publicação.</p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"O pé é a confissão involuntária que a mulher faz de seu caráter; é a assinatura com que ela subscreve o seu retrato moral."</p>
+    <span class="quote-source">— José de Alencar, A Pata da Gazela</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: O AUTOR
+══════════════════════════════════════════ -->
+<div class="section" id="sec-autor">
+  <div class="section-header">
+    <span class="section-label">Biografia</span>
+    <h2 class="section-title"><em>José</em> de Alencar</h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <!-- GEO BTNS DO AUTOR -->
+  <div class="geo-cards-grid" style="margin-bottom:2.5rem">
+    <button class="geo-content-btn" data-panel="autor-vida">
+      <div class="geo-content-shape shape-hex">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">👤</span>
+          <span class="geo-face-text">Vida</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Quem foi?</span>
+    </button>
+    <button class="geo-content-btn" data-panel="autor-obras">
+      <div class="geo-content-shape shape-oct">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">📚</span>
+          <span class="geo-face-text">Obras</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Obras Principais</span>
+    </button>
+    <button class="geo-content-btn" data-panel="autor-legado">
+      <div class="geo-content-shape shape-star">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">🏛️</span>
+          <span class="geo-face-text">Legado</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Legado Literário</span>
+    </button>
+    <button class="geo-content-btn" data-panel="autor-politica">
+      <div class="geo-content-shape shape-plus">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">⚖️</span>
+          <span class="geo-face-text">Política</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Vida Política</span>
+    </button>
+
+    <div class="geo-content-panel" id="autor-vida">
+      <p>José Martiniano de Alencar (1829–1877) nasceu em 1º de maio em Mecejana, Ceará, filho do senador José Martiniano de Alencar. Estudou Direito em São Paulo e Olinda, tornando-se advogado. Mas foi como escritor, jornalista e dramaturgo que construiu sua maior herança. Desde jovem manifestou vocação literária, publicando críticas e contos nos jornais da capital. Casou-se com Ana Cochrane de Alencar e teve filhos, mas viveu sempre em saúde frágil. Faleceu aos 48 anos no Rio de Janeiro, em 12 de dezembro de 1877, deixando obra que revolucionou a prosa brasileira.</p>
+    </div>
+    <div class="geo-content-panel" id="autor-obras">
+      <p>Alencar dividiu sua produção em três grandes vertentes. Na <strong>ficção indianista</strong>, destacam-se <em>O Guarani</em> (1857), <em>Iracema</em> (1865) e <em>Ubirajara</em> (1874). Na <strong>ficção urbana</strong>, brilham <em>Lucíola</em> (1862), <em>Diva</em> (1864), <em>A Pata da Gazela</em> (1870) e <em>Senhora</em> (1875). Na <strong>ficção regionalista</strong>, estão <em>O Gaúcho</em> (1870) e <em>O Sertanejo</em> (1875). Também escreveu peças teatrais como <em>O Demônio Familiar</em> (1857), textos políticos e memórias. Sua obra completa ultrapassa 20 volumes.</p>
+    </div>
+    <div class="geo-content-panel" id="autor-legado">
+      <p>Alencar é considerado o fundador do romance brasileiro. Sua obra indianista buscou criar uma identidade literária nacional, inventando a língua portuguesa tal como era falada no Brasil. Machado de Assis, seu contemporâneo e maior sucessor, reconhecia a grandeza de Alencar mesmo discordando de aspectos de sua estética. Hoje, obras como <em>Iracema</em> e <em>O Guarani</em> constam de todos os programas escolares e <em>Senhora</em> é considerado um dos melhores romances brasileiros do século XIX.</p>
+    </div>
+    <div class="geo-content-panel" id="autor-politica">
+      <p>Além de escritor, Alencar foi político ativo. Elegeu-se deputado geral pelo Ceará em várias legislaturas e foi nomeado Ministro da Justiça do Império entre 1868 e 1870, período coincidente com a publicação de <em>A Pata da Gazela</em>. Sua posição conservadora e sua oposição à Lei do Ventre Livre (1871) o tornaram figura controversa. Também manteve famosa polêmica com o Imperador D. Pedro II, que lhe negou o título de senador, mágoa que Alencar nunca superou.</p>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline-autor">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1829</div>
+      <div class="timeline-title">Nascimento</div>
+      <div class="timeline-desc">Nasce em 1º de maio em Mecejana, Ceará, filho do senador José Martiniano de Alencar.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1850</div>
+      <div class="timeline-title">Formação em Direito</div>
+      <div class="timeline-desc">Forma-se em Direito pela Faculdade de São Paulo. Inicia a carreira jornalística no Rio de Janeiro, publicando críticas literárias e teatrais no <em>Correio Mercantil</em>.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1856–1857</div>
+      <div class="timeline-title">Consagração com O Guarani</div>
+      <div class="timeline-desc">Publica <em>O Guarani</em> em folhetins no <em>Diário do Rio de Janeiro</em>. O sucesso é imediato e o lança como maior romancista do país.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1862</div>
+      <div class="timeline-title">Lucíola</div>
+      <div class="timeline-desc">Publica <em>Lucíola</em>, romance urbano sobre uma cortesã, que se torna um dos seus mais lidos e polêmicos títulos.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1865</div>
+      <div class="timeline-title">Iracema</div>
+      <div class="timeline-desc">Publica <em>Iracema, a Virgem dos Lábios de Mel</em>, obra-prima do indianismo e poema em prosa sobre a formação do povo cearense.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1868</div>
+      <div class="timeline-title">Ministro da Justiça</div>
+      <div class="timeline-desc">Nomeado Ministro da Justiça do Gabinete do Visconde de Itaboraí. Ocupa cargo político de destaque no Império sem abandonar a escrita.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1870</div>
+      <div class="timeline-title">A Pata da Gazela</div>
+      <div class="timeline-desc">Publica o romance em folhetins no jornal <em>O Globo</em>, consolidando seu prestígio como romancista urbano de costumes.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1875</div>
+      <div class="timeline-title">Senhora</div>
+      <div class="timeline-desc">Publica <em>Senhora</em>, considerado pela crítica moderna sua obra-prima. O romance explora o casamento como transação comercial com ironia e profundidade psicológica.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1877</div>
+      <div class="timeline-title">Falecimento</div>
+      <div class="timeline-desc">Morre no Rio de Janeiro aos 48 anos, em 12 de dezembro, de tuberculose. Deixa a obra <em>Encarnação</em> inacabada. Seu velório foi acompanhado por multidões.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: SINOPSE
+══════════════════════════════════════════ -->
+<div class="section" id="sec-sinopse">
+  <div class="section-header">
+    <span class="section-label">Resumo da Narrativa</span>
+    <h2 class="section-title">A <em>Sinopse</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="card">
+    <p>Um jovem chamado <strong>Leopoldo</strong> está a passear pela rua do Ouvidor quando, por acaso, vê um sapatinho minúsculo caído no chão. O calçado é tão delicado e perfeito que o jovem se apaixona imediatamente — não pela dona desconhecida, mas pela ideia de perfeição que aquele pé representa. A partir daí, Leopoldo inicia uma busca obsessiva pela mulher de pés tão pequenos e elegantes.</p>
+  </div>
+
+  <div class="card">
+    <p>Enquanto isso, <strong>Amélia</strong>, uma jovem pobre que usa sapatos modestos, apaixona-se genuinamente por Leopoldo. Ela sabe que seus pés não são aqueles que o amado idealiza, e passa a viver um dilema angustiante: revelar a verdade ou manter a ilusão de que pode ser a mulher perfeita dos sonhos dele.</p>
+  </div>
+
+  <div class="card">
+    <p>Do outro lado está <strong>Horácio</strong>, rico pretendente de Amélia, cujo interesse é fútil e calculado. A narrativa tece, entre amor verdadeiro e amor ilusório, uma crítica fina aos valores superficiais da sociedade oitocentista e à maneira como os homens projetavam ideais inatingíveis nas mulheres.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-dark);margin:2.5rem 0 1.5rem;font-style:italic;">Momentos Capitais da Narrativa</h3>
+
+  <div class="chapter-list">
+    <div class="chapter-item">
+      <div class="chapter-header">
+        <div class="chapter-num">I</div>
+        <div class="chapter-title">O Sapatinho Perdido</div>
+        <span class="chapter-arrow">›</span>
+      </div>
+      <div class="chapter-desc">Leopoldo encontra casualmente um pequeno sapato feminino na rua do Ouvidor, principal artéria da vida social carioca. A delicadeza do calçado desperta nele uma paixão repentina e inexplicável — não pela mulher, mas pela perfeição que o objeto representa. O episódio inicial estabelece o tom do romance: o amor como projeção de um ideal, e não como encontro de duas pessoas reais.</div>
+    </div>
+    <div class="chapter-item">
+      <div class="chapter-header">
+        <div class="chapter-num">II</div>
+        <div class="chapter-title">A Busca Obsessiva</div>
+        <span class="chapter-arrow">›</span>
+      </div>
+      <div class="chapter-desc">Movido pela obsessão, Leopoldo percorre salões, teatros e ruas à procura da dona do sapatinho. A busca revela a frivolidade dos círculos sociais e a superficialidade das relações na corte imperial. O herói romântico que busca o ideal se torna, inadvertidamente, um retrato da incapacidade masculina de enxergar a mulher real por trás do ideal construído.</div>
+    </div>
+    <div class="chapter-item">
+      <div class="chapter-header">
+        <div class="chapter-num">III</div>
+        <div class="chapter-title">Amélia e o Segredo</div>
+        <span class="chapter-arrow">›</span>
+      </div>
+      <div class="chapter-desc">Conhecemos Amélia, que ama Leopoldo em silêncio e com profundidade. Ela sabe que seus pés comuns não correspondem ao sapatinho perdido. Vive entre o amor honesto que sente e o medo de ser preterida por uma ilusão. Seu dilema moral — mentir para ser amada ou ser honesta e perder o amado — dá à obra sua tensão dramática central.</div>
+    </div>
+    <div class="chapter-item">
+      <div class="chapter-header">
+        <div class="chapter-num">IV</div>
+        <div class="chapter-title">O Encontro das Candidatas</div>
+        <span class="chapter-arrow">›</span>
+      </div>
+      <div class="chapter-desc">Várias mulheres da sociedade tentam calçar o sapatinho, numa cena que remete, de forma irônica, ao conto de Cinderela. Alencar utiliza o episódio para satirizar a vaidade e a competição social feminina do período. A cena é um dos momentos mais ricos do romance: cômica na superfície, tragicômica no fundo, expõe como as mulheres são reduzidas a partes do corpo avaliadas pelo olhar masculino.</div>
+    </div>
+    <div class="chapter-item">
+      <div class="chapter-header">
+        <div class="chapter-num">V</div>
+        <div class="chapter-title">A Rivalidade: Horácio</div>
+        <span class="chapter-arrow">›</span>
+      </div>
+      <div class="chapter-desc">Horácio, rico e arrogante, usa sua fortuna como instrumento de conquista. Sua corte a Amélia é calculada e despida de afeto genuíno. A rivalidade entre Leopoldo e Horácio espelha dois tipos de amor inadequado: o amor-idealização de Leopoldo e o amor-transação de Horácio. Amélia precisa navegar entre os dois sem perder sua integridade.</div>
+    </div>
+    <div class="chapter-item">
+      <div class="chapter-header">
+        <div class="chapter-num">VI</div>
+        <div class="chapter-title">O Desfecho</div>
+        <span class="chapter-arrow">›</span>
+      </div>
+      <div class="chapter-desc">No desenlace, a verdade sobre o sapatinho se revela de maneira surpreendente. O amor genuíno de Amélia triunfa sobre a ilusão de Leopoldo, e o romance conclui com uma reflexão implícita sobre o que é real no amor — o ideal perfeito ou a entrega sincera de dois seres imperfeitos? Alencar deixa ao leitor o julgamento final, num final que equilibra satisfação romanesca com sutileza crítica.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: PERSONAGENS
+══════════════════════════════════════════ -->
+<div class="section" id="sec-personagens">
+  <div class="section-header">
+    <span class="section-label">Galeria</span>
+    <h2 class="section-title">Os <em>Personagens</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="characters-grid">
+    <div class="character-card">
+      <div class="character-initial">L</div>
+      <div class="character-name">Leopoldo</div>
+      <div class="character-role">Protagonista · Jovem Romântico</div>
+      <div class="character-desc">Jovem elegante da sociedade carioca que se apaixona pelo pé ideal antes de conhecer sua dona. Representa o homem romântico movido pelo ideal de beleza e perfeição física. Seu arco narrativo é uma jornada da ilusão à maturidade emocional. Inicialmente incapaz de enxergar além da aparência, Leopoldo precisa aprender que o amor verdadeiro reside nas pessoas reais, não nos ideais construídos.</div>
+    </div>
+
+    <div class="character-card">
+      <div class="character-initial">A</div>
+      <div class="character-name">Amélia</div>
+      <div class="character-role">Protagonista · Heroína Romântica</div>
+      <div class="character-desc">Jovem de origem modesta, possuidora de um amor genuíno e profundo por Leopoldo. Carrega o peso de um segredo: seus pés não são os que o amado idealiza. Simboliza o amor verdadeiro em oposição à fantasia. Amélia é a personagem mais complexa do romance — sua honestidade interior contrasta com a necessidade de manter aparências que a sociedade lhe impõe.</div>
+    </div>
+
+    <div class="character-card">
+      <div class="character-initial">H</div>
+      <div class="character-name">Horácio</div>
+      <div class="character-role">Antagonista · Rico Pretendente</div>
+      <div class="character-desc">Homem abastado que corteja Amélia por interesse social e vaidade. Representa a superficialidade e o pragmatismo das relações amorosas na sociedade burguesa imperial — o amor como transação e poder. Sua arrogância serve de espelho deformante do próprio Leopoldo, mostrando até onde o idealismo pode degenerar quando desprovido de ética.</div>
+    </div>
+
+    <div class="character-card">
+      <div class="character-initial">C</div>
+      <div class="character-name">Carlotinha</div>
+      <div class="character-role">Personagem Secundária · Amiga</div>
+      <div class="character-desc">Amiga de Amélia que participa das tramas sociais do romance. Representa a sociabilidade feminina da época e ajuda a construir o ambiente dos salões e teatros cariocas. Sua perspectiva externa sobre a relação entre Amélia e Leopoldo oferece ao leitor um ponto de vista menos comprometido com a ilusão amorosa.</div>
+    </div>
+
+    <div class="character-card">
+      <div class="character-initial">D</div>
+      <div class="character-name">Dona Camila</div>
+      <div class="character-role">Personagem Secundária · Figura Materna</div>
+      <div class="character-desc">Figura materna que orbita a vida dos protagonistas. Sua presença estrutura os conflitos familiares e sociais do enredo, além de contextualizar os valores morais do período. Representa a geração anterior com seus códigos rígidos de conduta e expectativas sobre casamento e posição social.</div>
+    </div>
+
+    <div class="character-card">
+      <div class="character-initial">✦</div>
+      <div class="character-name">O Sapatinho</div>
+      <div class="character-role">Símbolo Central · MacGuffin Literário</div>
+      <div class="character-desc">Mais que objeto, o sapatinho perdido é o verdadeiro motor da narrativa. Representa o ideal inatingível, a beleza perfeita e a ilusão romântica. Funciona como MacGuffin literário — um objeto pelo qual todos se movimentam mas que, ao final, revela-se menos importante do que o que foi descoberto no caminho de sua busca.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: TEMAS
+══════════════════════════════════════════ -->
+<div class="section" id="sec-temas">
+  <div class="section-header">
+    <span class="section-label">Análise Temática</span>
+    <h2 class="section-title">Grandes <em>Temas</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <!-- GEO BTNS TEMÁTICOS -->
+  <div class="geo-cards-grid" style="margin-bottom:2.5rem">
+    <button class="geo-content-btn" data-panel="tema-amor">
+      <div class="geo-content-shape shape-diamond">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">💛</span>
+          <span class="geo-face-text">Amor</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Amor Ideal vs Real</span>
+    </button>
+
+    <button class="geo-content-btn" data-panel="tema-corpo">
+      <div class="geo-content-shape shape-oct">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">👁️</span>
+          <span class="geo-face-text">Corpo</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Corpo e Aparência</span>
+    </button>
+
+    <button class="geo-content-btn" data-panel="tema-sociedade">
+      <div class="geo-content-shape shape-tri">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">🎭</span>
+          <span class="geo-face-text">Crítica</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Crítica Social</span>
+    </button>
+
+    <button class="geo-content-btn" data-panel="tema-ilusao">
+      <div class="geo-content-shape shape-star">
+        <div class="geo-inner"></div>
+        <div class="geo-face">
+          <span class="geo-face-icon">🔮</span>
+          <span class="geo-face-text">Ilusão</span>
+        </div>
+      </div>
+      <span class="geo-btn-label">Ilusão e Verdade</span>
+    </button>
+
+    <div class="geo-content-panel" id="tema-amor">
+      <p>O conflito central do romance é a oposição entre a paixão de Leopoldo por um ideal abstrato — o pé perfeito — e o amor concreto e sincero de Amélia. Alencar questiona qual das formas de amor é mais verdadeiro e duradouro: o que nasce da projeção de uma perfeição imaginada, ou o que cresce no conhecimento e aceitação do outro como ser real e imperfeito? O romance sugere, sem jamais afirmar diretamente, que o amor genuíno não admite substitutos ideais.</p>
+    </div>
+    <div class="geo-content-panel" id="tema-corpo">
+      <p>A obsessão pelo detalhe físico expõe como a sociedade romântica julgava pelo exterior. O pé funciona como metonímia: a parte pelo todo, a aparência pela alma. Alencar ironiza sutilmente essa superficialidade ao mostrar que o homem que acredita amar um ideal físico está, na verdade, amando sua própria fantasia. O corpo feminino, no século XIX, era lido como texto moral: pequenez e delicadeza significavam virtude; o pé era "assinatura" do caráter.</p>
+    </div>
+    <div class="geo-content-panel" id="tema-sociedade">
+      <p>Sob a leveza do enredo amoroso, Alencar critica a vaidade, o interesse e a futilidade da elite carioca. A cena das candidatas ao sapatinho é sátira direta às convenções sociais — mulheres competindo para calçar um ideal que nenhuma delas criou. O romance retrata ainda como a riqueza de Horácio funciona como instrumento de poder numa sociedade em que o casamento era transação econômica tanto quanto sentimental.</p>
+    </div>
+    <div class="geo-content-panel" id="tema-ilusao">
+      <p>O percurso de Leopoldo é uma jornada do encantamento ao desencanto e à maturidade emocional. Ao descobrir que o pé ideal pertence a quem não esperava, ele precisa rever seus valores e conceitos de amor. Alencar usa a ilusão não como algo negativo a ser simplesmente descartado, mas como etapa necessária no amadurecimento afetivo — o romantismo não é erro, é estágio. O que importa é o que o homem escolhe quando a ilusão se desfaz.</p>
+    </div>
+  </div>
+
+  <div class="themes-list">
+    <div class="theme-item">
+      <span class="theme-icon">💛</span>
+      <div class="theme-title">Amor Ideal vs. Amor Real</div>
+      <div class="theme-desc">O conflito entre a paixão pelo ideal abstrato e o amor concreto de Amélia. O romance questiona qual forma de amor é mais verdadeiro.</div>
+    </div>
+    <div class="theme-item">
+      <span class="theme-icon">👁️</span>
+      <div class="theme-title">Aparência e Essência</div>
+      <div class="theme-desc">A obsessão pelo detalhe físico expõe como a sociedade romântica julgava pelo exterior, usando o corpo como texto moral.</div>
+    </div>
+    <div class="theme-item">
+      <span class="theme-icon">👠</span>
+      <div class="theme-title">Feminilidade e Corpo</div>
+      <div class="theme-desc">O pé pequeno como padrão de beleza ligado à fragilidade e delicadeza femininas idealizadas no século XIX.</div>
+    </div>
+    <div class="theme-item">
+      <span class="theme-icon">🌹</span>
+      <div class="theme-title">Crítica Social Velada</div>
+      <div class="theme-desc">Sob a leveza amorosa, Alencar critica vaidade, interesse e futilidade da elite carioca do Segundo Reinado.</div>
+    </div>
+    <div class="theme-item">
+      <span class="theme-icon">🔮</span>
+      <div class="theme-title">Ilusão e Desencanto</div>
+      <div class="theme-desc">O percurso de Leopoldo é uma jornada do encantamento ao desencanto e à maturidade emocional.</div>
+    </div>
+    <div class="theme-item">
+      <span class="theme-icon">🎭</span>
+      <div class="theme-title">Teatro Social</div>
+      <div class="theme-desc">Salões, teatros e ruas do Rio servem de palco às relações sociais — a vida na Corte como performance de identidades.</div>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top:2.5rem">
+    <p>"Há mulheres cujo pé é uma obra-prima da natureza, um molde de graça e perfeição, como o é o pé da gazela, cujo nome lhe dou, pois que lhe é próprio."</p>
+    <span class="quote-source">— José de Alencar, A Pata da Gazela</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: CONTEXTO
+══════════════════════════════════════════ -->
+<div class="section" id="sec-contexto">
+  <div class="section-header">
+    <span class="section-label">Contexto Histórico-Cultural</span>
+    <h2 class="section-title">O <em>Contexto</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="geo-cards-grid" style="margin-bottom:2rem">
+    <button class="geo-content-btn" data-panel="ctx-brasil">
+      <div class="geo-content-shape shape-hex">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">🇧🇷</span><span class="geo-face-text">Brasil</span></div>
+      </div>
+      <span class="geo-btn-label">Brasil Imperial</span>
+    </button>
+    <button class="geo-content-btn" data-panel="ctx-romantismo">
+      <div class="geo-content-shape shape-oct">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">🌙</span><span class="geo-face-text">Romantismo</span></div>
+      </div>
+      <span class="geo-btn-label">Romantismo BR</span>
+    </button>
+    <button class="geo-content-btn" data-panel="ctx-folhetim">
+      <div class="geo-content-shape shape-plus">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">📰</span><span class="geo-face-text">Folhetim</span></div>
+      </div>
+      <span class="geo-btn-label">O Folhetim</span>
+    </button>
+    <button class="geo-content-btn" data-panel="ctx-mulher">
+      <div class="geo-content-shape shape-diamond">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">🌸</span><span class="geo-face-text">Mulher</span></div>
+      </div>
+      <span class="geo-btn-label">A Mulher no Século XIX</span>
+    </button>
+
+    <div class="geo-content-panel" id="ctx-brasil">
+      <p>O romance é ambientado no Rio de Janeiro do Segundo Reinado, sob o governo de D. Pedro II. Era época de intensas transformações: a cidade modernizava-se, a burguesia crescia, e a elite fluminense imitava costumes europeus — especialmente franceses — em vestuário, lazer e comportamento. A rua do Ouvidor, cenário inicial do livro, era o coração cultural e comercial da capital, palco de encontros, modas e mexericos que Alencar conhecia e amava retratar.</p>
+    </div>
+    <div class="geo-content-panel" id="ctx-romantismo">
+      <p>O Romantismo brasileiro (c. 1836–1881) buscou construir identidade nacional própria, valorizando a natureza tropical, o índio como herói e os sentimentos individuais. Alencar foi sua figura mais representativa. Em obras como <em>A Pata da Gazela</em>, porém, já se nota inclinação ao realismo social que prenunciava Machado de Assis e a geração seguinte: há ironia, crítica de costumes e uma desconfiança velada do sentimentalismo excessivo que coexistem com os ideais românticos tradicionais.</p>
+    </div>
+    <div class="geo-content-panel" id="ctx-folhetim">
+      <p>Publicado em capítulos no jornal <em>O Globo</em>, o romance seguia a tradição do folhetim — gênero em que narrativas longas eram serializadas nos periódicos para o público leitor crescente. Este formato exigia ganchos dramáticos ao final de cada episódio, linguagem acessível e tramas que prendessem a atenção semana após semana. É a narrativa seriada do século XIX, equivalente funcional das séries de televisão contemporâneas. O sucesso do folhetim dependia da fidelidade semanal do leitor.</p>
+    </div>
+    <div class="geo-content-panel" id="ctx-mulher">
+      <p>O papel feminino na sociedade oitocentista era estritamente delimitado: esposa, mãe, ornamento do lar. Mulheres não votavam, não exerciam profissões liberais e dependiam legalmente de pais ou maridos. Alencar, apesar de filho de seu tempo, cria em Amélia uma personagem com profundidade emocional e agência própria — ela escolhe sua verdade ao invés da conveniência. É uma leve mas significativa subversão dos estereótipos femininos da época, que a crítica moderna reconhece como progressista para o contexto.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">A Rua do Ouvidor — Cenário Vivo</h3>
+    <p>A rua do Ouvidor era, no Rio de Janeiro imperial, o equivalente dos atuais centros de moda e cultura. Ali se concentravam livrarias, perfumarias, confeitarias, chapeleiros e alfaiates que importavam o último grito parisiense. Era o lugar de ver e ser visto, de encontros sociais e de troca de novidades. Ao iniciar o romance nessa rua, Alencar coloca imediatamente o leitor no coração pulsante da vida social carioca — e no ambiente de aparências e vitrine onde o amor-idealização floresce.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: ANÁLISE
+══════════════════════════════════════════ -->
+<div class="section" id="sec-analise">
+  <div class="section-header">
+    <span class="section-label">Leitura Crítica</span>
+    <h2 class="section-title">Análise <em>Literária</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="geo-cards-grid" style="margin-bottom:2.5rem">
+    <button class="geo-content-btn" data-panel="an-narrador">
+      <div class="geo-content-shape shape-oct">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">📖</span><span class="geo-face-text">Narrador</span></div>
+      </div>
+      <span class="geo-btn-label">Narrador</span>
+    </button>
+    <button class="geo-content-btn" data-panel="an-meta">
+      <div class="geo-content-shape shape-diamond">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">🦶</span><span class="geo-face-text">Metáfora</span></div>
+      </div>
+      <span class="geo-btn-label">A Metáfora do Pé</span>
+    </button>
+    <button class="geo-content-btn" data-panel="an-cinderela">
+      <div class="geo-content-shape shape-star">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">👸</span><span class="geo-face-text">Cinderela</span></div>
+      </div>
+      <span class="geo-btn-label">Intertextualidade</span>
+    </button>
+    <button class="geo-content-btn" data-panel="an-lingua">
+      <div class="geo-content-shape shape-hex">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">✒️</span><span class="geo-face-text">Língua</span></div>
+      </div>
+      <span class="geo-btn-label">Linguagem e Estilo</span>
+    </button>
+    <button class="geo-content-btn" data-panel="an-recepcao">
+      <div class="geo-content-shape shape-plus">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">🏆</span><span class="geo-face-text">Crítica</span></div>
+      </div>
+      <span class="geo-btn-label">Recepção Crítica</span>
+    </button>
+    <button class="geo-content-btn" data-panel="an-estrutura">
+      <div class="geo-content-shape shape-tri">
+        <div class="geo-inner"></div>
+        <div class="geo-face"><span class="geo-face-icon">🔺</span><span class="geo-face-text">Estrutura</span></div>
+      </div>
+      <span class="geo-btn-label">Estrutura Narrativa</span>
+    </button>
+
+    <div class="geo-content-panel" id="an-narrador">
+      <p>Alencar utiliza narrador em terceira pessoa onisciente, com voz elegante e irônica. Esse narrador frequentemente interrompe a ação para fazer observações filosóficas sobre o amor, a beleza e a sociedade — recurso chamado de "intrusão autoral" — aproximando-se do leitor de maneira direta e cúmplice. É como se o autor cochichasse ao ouvido do leitor seus comentários sobre os acontecimentos, criando cumplicidade e humor fino sem quebrar o encanto da narrativa.</p>
+    </div>
+    <div class="geo-content-panel" id="an-meta">
+      <p>O pé pequeno como símbolo de elegância tinha raízes profundas na cultura ocidental — da Cinderela europeia ao lótus chinês. Alencar apropria-se dessa tradição e a subverte: ao final, o pé ideal não pertence à mulher ideal, revelando que o amor verdadeiro transcende o padrão físico. A metáfora funciona em múltiplos níveis simultaneamente: social (o pé como marcador de classe), erótico (o pé como objeto de desejo fetichizado) e filosófico (o pé como símbolo do ideal inatingível).</p>
+    </div>
+    <div class="geo-content-panel" id="an-cinderela">
+      <p>A referência ao conto de Cinderela é explícita e intencional. Assim como o príncipe percorre o reino com o sapatinho de cristal, Leopoldo busca a dona do sapatinho perdido. Mas Alencar inverte o conto: não há magia, e o sapatinho não leva diretamente ao amor verdadeiro — antes, o atrapalha e o desvia. É uma paródia crítica do idealismo romântico que usa a estrutura do conto para subvertê-la, revelando que na vida real os finais felizes não vêm de objetos mágicos mas de escolhas difíceis.</p>
+    </div>
+    <div class="geo-content-panel" id="an-lingua">
+      <p>A prosa de Alencar é marcada por períodos longos e elaborados, metáforas luxuriantes, construções líricas e vocabulário rico. Há tensão permanente entre a leveza do enredo e a profundidade das reflexões filosóficas intercaladas. Alencar também foi pioneiro na incorporação de brasileirismos e construções sintáticas mais próximas do português brasileiro à prosa literária — posição que defendia em acesos debates com puristas como José de Castilho, nos famosos "Polêmica Filológica" dos anos 1870.</p>
+    </div>
+    <div class="geo-content-panel" id="an-recepcao">
+      <p>Na época de publicação, o romance foi bem recebido pelo público leitor carioca, habituado ao estilo de Alencar. Alguns críticos contemporâneos, porém, o consideravam menor em comparação às grandes obras indianistas. A crítica modernista do século XX foi mais severa, acusando o romance de idealismo excessivo. Já a crítica contemporânea, especialmente a de perspectiva feminista e cultural, reabilita a obra ao identificar nela uma crítica avant la lettre à objetificação feminina e ao amor-projeção masculino.</p>
+    </div>
+    <div class="geo-content-panel" id="an-estrutura">
+      <p>O romance segue estrutura clássica do folhetim romântico: exposição (o encontro do sapatinho), desenvolvimento (a busca e os personagens que surgem) e desfecho (a revelação da identidade). A estrutura em três movimentos — perda, busca, reencontro — espelha a estrutura do conto maravilhoso e da demanda cavaleiresca medieval. O que Alencar acrescenta é a dimensão irônica: o objeto encontrado não é o que se esperava, e o que se encontra no caminho vale mais do que o destino.</p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"Alencar via nas mulheres não apenas figuras ornamentais, mas almas complexas capazes de amor mais profundo e mais honesto do que os homens que as idealizavam."</p>
+    <span class="quote-source">— Crítica literária contemporânea</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: CITAÇÕES
+══════════════════════════════════════════ -->
+<div class="section" id="sec-citacoes">
+  <div class="section-header">
+    <span class="section-label">Passagens Memoráveis</span>
+    <h2 class="section-title">Grandes <em>Citações</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="quote-block">
+    <p>"O pé é a confissão involuntária que a mulher faz de seu caráter; é a assinatura com que ela subscreve o seu retrato moral."</p>
+    <span class="quote-source">— José de Alencar, A Pata da Gazela</span>
+  </div>
+
+  <div class="quotes-carousel">
+    <div class="mini-quote">
+      <p>Há mulheres cujo pé é uma obra-prima da natureza, um molde de graça e perfeição, como o é o pé da gazela, cujo nome lhe dou, pois que lhe é próprio.</p>
+      <cite>— A Pata da Gazela, Cap. I</cite>
+    </div>
+    <div class="mini-quote">
+      <p>O amor que não idealiza é paixão; o que não realiza é sonho. A arte de amar está em saber transformar o sonho em realidade sem destruir o ideal.</p>
+      <cite>— José de Alencar</cite>
+    </div>
+    <div class="mini-quote">
+      <p>Nenhum amor que nasce da perfeição imaginada pode sobreviver ao contato com a imperfeição real — a menos que se transforme em algo maior: a aceitação.</p>
+      <cite>— Inspirado em Alencar, A Pata da Gazela</cite>
+    </div>
+    <div class="mini-quote">
+      <p>A mulher que ama em silêncio guarda dentro de si um mundo inteiro que o amado nunca verá — a menos que saiba olhar além do que deseja ver.</p>
+      <cite>— A Pata da Gazela, narrativa de Amélia</cite>
+    </div>
+    <div class="mini-quote">
+      <p>Um país onde a mulher é flor, o amor há de ser perfume; onde ela é ave, canto. No Brasil, onde a mulher é tudo isso junto, o amor é ao mesmo tempo perfume, canto e voo.</p>
+      <cite>— Inspirado em José de Alencar</cite>
+    </div>
+    <div class="mini-quote">
+      <p>O belo não está na perfeição que a imaginação constrói, mas na verdade que o coração reconhece no outro — com todos os seus desvios e imperfeições.</p>
+      <cite>— Reflexão central de A Pata da Gazela</cite>
+    </div>
+    <div class="mini-quote">
+      <p>Não é o calçado que faz o pé, nem o rosto que faz a alma. O amor que julga pelo exterior está sempre a um passo de amar o espelho e não o outro.</p>
+      <cite>— Subtext de A Pata da Gazela</cite>
+    </div>
+    <div class="mini-quote">
+      <p>A literatura é o único lugar onde podemos aprender a amar de modo mais generoso do que aquele que a vida, por si só, nos ensinaria.</p>
+      <cite>— José de Alencar, reflexões sobre o romance</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: GLOSSÁRIO
+══════════════════════════════════════════ -->
+<div class="section" id="sec-glossario">
+  <div class="section-header">
+    <span class="section-label">Vocabulário da Obra</span>
+    <h2 class="section-title"><em>Glossário</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:2rem">
+    <p>Termos, conceitos e referências presentes em <em>A Pata da Gazela</em> e em seu contexto histórico-literário. Clique nos cards para expandir.</p>
+  </div>
+
+  <div class="glossary-grid">
+    <div class="glossary-term">
+      <div class="glossary-word">Folhetim</div>
+      <div class="glossary-def">Gênero literário em que um romance é publicado em episódios periódicos em jornais ou revistas. Equivalente oitocentista das séries de TV, exigia suspense, ritmo e ganchos dramáticos para manter o leitor fiel semana após semana.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Romantismo</div>
+      <div class="glossary-def">Movimento literário e artístico do século XIX que valorizava a emoção, o individualismo, a natureza e o ideal. No Brasil, buscou criar uma identidade nacional e glorificou o índio como símbolo da terra.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">MacGuffin</div>
+      <div class="glossary-def">Termo cinematográfico (popularizado por Hitchcock) para o objeto pelo qual todos os personagens se movimentam mas que, em si, não é o ponto central da história. O sapatinho de A Pata da Gazela é um perfeito exemplo literário.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Metonímia</div>
+      <div class="glossary-def">Figura de linguagem que substitui um conceito por outro com o qual mantém relação de contiguidade. Usar "o pé" para representar toda a mulher e seu caráter é o uso central da metonímia no romance.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Rua do Ouvidor</div>
+      <div class="glossary-def">Principal rua comercial e social do Rio de Janeiro Imperial, localizada no centro da cidade. Concentrava livrarias, lojas de moda europeia, cafés e era o ponto de encontro da elite carioca no século XIX.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Segundo Reinado</div>
+      <div class="glossary-def">Período do governo de D. Pedro II no Brasil (1840–1889), marcado por estabilidade política, crescimento econômico, Guerra do Paraguai e o início do movimento abolicionista. Contexto histórico de toda a obra urbana de Alencar.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Indianismo</div>
+      <div class="glossary-def">Vertente do Romantismo brasileiro que idealizava o índio como herói nacional, nobre e puro. Alencar foi seu maior representante com obras como Iracema, O Guarani e Ubirajara.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Gazela</div>
+      <div class="glossary-def">Antílope de pernas longas e movimento ágil e gracioso, nativo da África e Ásia. Na poesia árabe e persa, metáfora recorrente para a amada perfeita. Alencar usa o símbolo para conectar sua heroína a uma tradição de beleza transcultural.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Intrusão Autoral</div>
+      <div class="glossary-def">Técnica narrativa em que o narrador interrompe a história para tecer comentários pessoais, filosóficos ou morais. Comum no folhetim oitocentista e marca registrada do estilo de Alencar, que criava cumplicidade com o leitor.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Objetificação</div>
+      <div class="glossary-def">Processo pelo qual uma pessoa é reduzida a objeto ou parte do corpo, avaliada por características físicas em detrimento de sua personalidade e humanidade. O romance antecipa, involuntariamente, esse debate que se tornaria central no século XX.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Lótus Dourado</div>
+      <div class="glossary-def">Prática chinesa de enfaixamento dos pés femininos que perdurou por séculos, produzindo pés minúsculos considerados símbolo de beleza e status. Paralelo cultural à obsessão ocidental pelo pé pequeno explorada no romance.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="glossary-word">Prosa Poética</div>
+      <div class="glossary-def">Estilo de escrita em prosa que incorpora elementos da poesia: ritmo, sonoridade, imagens e metáforas elaboradas. Alencar foi pioneiro desse registro na literatura brasileira, especialmente em Iracema, mas presente também em A Pata da Gazela.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO: CURIOSIDADES
+══════════════════════════════════════════ -->
+<div class="section" id="sec-curiosidades">
+  <div class="section-header">
+    <span class="section-label">Fatos Fascinantes</span>
+    <h2 class="section-title"><em>Curiosidades</em></h2>
+    <div class="section-ornament"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">📰 Nascido nas Páginas de um Jornal</h3>
+    <p>Como muitas obras do período, <em>A Pata da Gazela</em> foi publicada em folhetins diários no jornal <em>O Globo</em>. Isso significa que os leitores cariocas acompanhavam a história em episódios — muitas vezes no café da manhã ou nos saraus noturnos — criando uma experiência coletiva e serial semelhante às atuais séries de televisão. O suspense ao final de cada capítulo era calculado para garantir que o leitor voltasse no dia seguinte.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">👠 O Pé Pequeno como Feticho Cultural</h3>
+    <p>Na Europa do século XIX, o pé pequeno feminino era símbolo de aristocracia e delicadeza. Escritores como Stendhal e Balzac também descreveram obsessivamente os pés de suas heroínas. Na China, a cruel prática do lótus dourado — enfaixamento dos pés desde a infância — perdurou por séculos pelo mesmo ideal estético. Alencar transplanta essa obsessão transcultural para o contexto carioca, tornando-a simultaneamente universal e local.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">🎬 Adaptações para Cinema e TV</h3>
+    <p>O romance foi adaptado para o cinema e a televisão no Brasil ao longo do século XX. A Rede Globo produziu versão televisiva que trouxe a história a públicos que nunca haviam lido o romance. Essas adaptações refletem a popularidade duradoura da obra e seu apelo narrativo que atravessa séculos pela universalidade dos temas amorosos — o eterno conflito entre o amor que idealizamos e o amor que encontramos.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">✍️ Alencar e as Mulheres — Um Escritor à Frente do Seu Tempo</h3>
+    <p>José de Alencar era conhecido por criar heroínas complexas e memoráveis. Iracema, Aurélia (<em>Senhora</em>), Lucíola e Amélia possuem agência própria, dilemas morais genuínos e profundidade psicológica raras na ficção masculina do período. A crítica feminista contemporânea debate se Alencar era genuinamente progressista ou se replicava padrões patriarcais com disfarce literário — conclusão: ambos, em proporções que variam por obra.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">🌿 A Gazela na Tradição Poética</h3>
+    <p>A gazela é antílope de pernas longas e movimento ágil e gracioso. Na poesia árabe clássica e na tradição persa — que Alencar conhecia por via europeia, especialmente através de Chateaubriand e Byron — a gazela era metáfora recorrente para a amada perfeita: bela, veloz, inatingível. O título do romance coloca a protagonista nessa linhagem de beleza transcultural, conferindo à obra um verniz de universalidade literária.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">📚 Alencar e Machado de Assis</h3>
+    <p>José de Alencar foi mentor e figura admirada pelo jovem Machado de Assis, que começou sua carreira sob a sombra do mestre. Os dois mantiveram relação de respeito mútuo, embora representassem estéticas distintas: Alencar, o idealismo romântico; Machado, o realismo irônico. A morte prematura de Alencar em 1877 deixou Machado como o maior nome da literatura brasileira — posição que manteria até hoje.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">🔢 Números da Obra</h3>
+    <p>José de Alencar publicou mais de 20 obras literárias, além de peças de teatro, textos políticos e jornalísticos. <em>A Pata da Gazela</em> foi publicada quando tinha 41 anos e apenas 7 anos de vida restavam. O romance foi escrito durante um de seus períodos mais produtivos, quando exercia simultaneamente a advocacia, o jornalismo, a carreira política e a literatura — uma energia criativa que o consumiria precocemente.</p>
+  </div>
+</div>
+
+<!-- BOTÃO SCROLL TO TOP -->
+<button id="scrollTop">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">A Pata da Gazela — José de Alencar</div>
+  <p>Rio de Janeiro, 1870 · Folhetim publicado em <em>O Globo</em></p>
+  <p>Romance · Romantismo Brasileiro · Século XIX</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.5;">Site criado para fins educacionais e culturais</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
